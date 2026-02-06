@@ -3,15 +3,19 @@ import globals from 'globals';
 
 /** @type {import('eslint').Linter.Config[]} */
 export default [
-  js.configs.recommended,
   {
-    files: ['**/*.{js,mjs,cjs}'],
+    // 1. Tell ESLint which files this configuration applies to
+    files: ['**/*.js', '**/*.mjs'],
+  },
+  js.configs.recommended, // 2. Use the standard "Recommended" rules
+  {
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
       globals: {
-        ...globals.browser,
-        ...globals.node,
+        ...globals.browser, // Recognizes 'window', 'document'
+        ...globals.node, // Recognizes 'process', 'require'
+        ...globals.jest, // Recognizes 'test', 'expect', 'describe'
       },
     },
     rules: {
@@ -20,6 +24,7 @@ export default [
       quotes: ['error', 'single'],
       semi: 'error',
       'no-undef': 'off',
+
       // To test autocomplete: type ' and press Ctrl+Space on the line below
     },
   },
