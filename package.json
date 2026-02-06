@@ -9,6 +9,8 @@
   "scripts": {
     "test": "jest",
     "test:watch": "jest --watchAll",
+    "test:e2e": "cypress open",
+    "cypress:run": "cypress run",
     "start": "webpack serve --config webpack.config.cjs",
     "build:dev": "webpack --mode development --config webpack.config.cjs",
     "build:prod": "webpack --mode production --config webpack.config.prod.cjs"
@@ -23,10 +25,12 @@
     "babel-jest": "^30.2.0",
     "babel-loader": "^10.0.0",
     "clean-webpack-plugin": "^4.0.0",
+    "cypress": "^15.10.0",
     "eslint": "^9.39.2",
     "globals": "^17.2.0",
     "jest": "^30.2.0",
     "jest-environment-jsdom": "^30.2.0",
+    "puppeteer": "^24.37.2",
     "webpack": "^5.104.1",
     "webpack-cli": "^6.0.1",
     "webpack-dev-server": "^5.2.3"

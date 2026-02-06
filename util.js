@@ -14,15 +14,16 @@ export const createElement = (type, text, className) => {
 };
 
 export const validateInput = (text, notEmpty, isNumber) => {
-  // Validate user input with two pre-defined rules
-  if (!text) {
+  // Check if it's actually missing (null/undefined)
+  if (text === null || text === undefined) {
     return false;
   }
+  // Check for empty string if required
   if (notEmpty && text.trim().length === 0) {
     return false;
   }
-  if (isNumber && isNaN(+text)) {
-    // Note: I fixed a small bug here (+text === NaN doesn't work in JS)
+  // Check if it's a valid number if required
+  if (isNumber && (text === '' || isNaN(+text))) {
     return false;
   }
   return true;

@@ -1,1 +1,5 @@
 node_modules/
+.test-data/
+cypress/
+.test-profile/
+test_profile_disk/
