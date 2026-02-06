@@ -27,3 +27,11 @@ export const validateInput = (text, notEmpty, isNumber) => {
   }
   return true;
 };
+
+export const checkAndGenerate = (name, age) => {
+  if (!validateInput(name, true, false) || !validateInput(age, false, true)) //
+  {
+    return false;
+  }
+  return generateText(name, age);
+};
